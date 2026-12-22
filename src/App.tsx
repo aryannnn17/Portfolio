@@ -59,7 +59,7 @@ type Certification = {
 };
 
 const navItems = ["Summary", "Experience", "Education", "Projects", "Skills", "Contact"];
-const resumePath = "/Aryan_Bhagat_AI_Engineer_Resume.pdf";
+const resumePath = "/Aryan_Resume.pdf";
 const profileImage = "/profile.jpeg";
 const profileNavImage = "/profile-aryan-nav-portrait.webp";
 const email = "aryanbhagat2602@gmail.com";
@@ -171,20 +171,20 @@ const projects: Project[] = [
 
 const experiences: Experience[] = [
   {
-    role: "Teaching Associate",
-    org: "College of Science, California State University - East Bay",
-    date: "Jul 2025 - May 2026",
-    place: "Hayward, CA",
+    role: "Software Engineer",
+    org: "Amotions AI",
+    date: "Jan 2026 - Present",
+    place: "Burlingame, CA",
     highlights: [
-      "Led C++ Data Structures and OOP labs for 30+ students.",
-      "Mentored debugging, profiling, optimization, ADTs, algorithms, and Big-O reasoning.",
-      "Reinforced clean implementation habits and software engineering fundamentals."
+      "Shipped production features in TypeScript, Next.js, and Firebase for subscriptions, session tracking, and transcript retrieval.",
+      "Built event-driven Stripe payment handling with idempotency, retries, and out-of-order event processing.",
+      "Hardened authorization with webhook verification, fail-closed checks, and role-based permissions."
     ]
   },
   {
     role: "Research Assistant",
-    org: "College of Science, California State University - East Bay",
-    date: "Sep 2025 - Mar 2026",
+    org: "California State University, East Bay",
+    date: "Sep 2025 - Apr 2026",
     place: "Hayward, CA",
     highlights: [
       "Built robotics perception pipelines on JetAuto Pro using ROS2, OpenCV, and 3D depth cameras.",
@@ -193,9 +193,20 @@ const experiences: Experience[] = [
     ]
   },
   {
-    role: "AI Engineer Intern",
+    role: "Teaching Associate",
+    org: "College of Science, California State University, East Bay",
+    date: "Jul 2025 - May 2026",
+    place: "Hayward, CA",
+    highlights: [
+      "Led C++ Data Structures and OOP labs for 60+ students.",
+      "Mentored debugging, profiling, optimization, ADTs, algorithms, and Big-O reasoning.",
+      "Reinforced clean implementation habits and software engineering fundamentals."
+    ]
+  },
+  {
+    role: "Software Engineer Intern",
     org: "Simple Ticket",
-    date: "Jul 2025 - Sep 2025",
+    date: "Jun 2025 - Dec 2025",
     place: "Boston, MA",
     highlights: [
       "Engineered CRM chatbot systems with OCR ingestion, semantic grounding, and RAG pipelines.",
@@ -233,7 +244,7 @@ const education: Education[] = [
     school: "California State University, East Bay",
     date: "Aug 2024 - May 2026",
     place: "Hayward, CA",
-    detail: "GPA 3.93/4.0",
+    detail: "GPA 3.9/4.0",
     logo: "/logos/csueastbay.png"
   },
   {
@@ -241,7 +252,7 @@ const education: Education[] = [
     school: "L.D. College of Engineering, Gujarat Technological University",
     date: "Oct 2020 - May 2024",
     place: "Ahmedabad, India",
-    detail: "CGPA 8.8/10.0",
+    detail: "GPA 8.8/10",
     logo: "/logos/gtu.png"
   }
 ];
@@ -412,7 +423,7 @@ function App() {
               </p>
               <div className="summary-proof-grid">
                 <div>
-                  <strong>3.93/4.0</strong>
+                  <strong>3.9/4.0</strong>
                   <span>M.S. Computer Science GPA</span>
                 </div>
                 <div>
