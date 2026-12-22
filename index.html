@@ -7,7 +7,45 @@
       name="description"
       content="Aryan Bhagat portfolio for early-career software engineering and machine learning roles."
     />
+    <meta name="theme-color" content="#101218" />
     <title>Aryan Bhagat's Portfolio</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,640&family=Source+Sans+3:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      html {
+        background: #101218;
+        color-scheme: dark;
+      }
+
+      html[data-theme="light"] {
+        background: #f6f3ee;
+        color-scheme: light;
+      }
+    </style>
+    <script>
+      (function () {
+        var theme = "dark";
+        try {
+          var saved = localStorage.getItem("portfolio-theme");
+          if (saved === "light" || saved === "dark") {
+            theme = saved;
+          } else if (window.matchMedia("(prefers-color-scheme: light)").matches) {
+            theme = "light";
+          }
+        } catch (error) {
+          if (window.matchMedia("(prefers-color-scheme: light)").matches) {
+            theme = "light";
+          }
+        }
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
