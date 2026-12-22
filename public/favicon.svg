@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Aryan Bhagat">
+  <rect width="64" height="64" rx="16" fill="#0c3f3c"/>
+  <path d="M18 46V18h8.4c7.2 0 11.6 4.1 11.6 10.2 0 6.2-4.4 10.3-11.6 10.3H24.2V46H18zm6.2-12.8h2c3.5 0 5.6-1.8 5.6-4.9 0-3-2.1-4.8-5.6-4.8h-2v9.7z" fill="#f4efe6"/>
+  <circle cx="46.5" cy="42.5" r="4.2" fill="#d7b56d"/>
+</svg>
