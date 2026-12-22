@@ -205,7 +205,7 @@ const experiences: Experience[] = [
   },
   {
     role: "Teaching Associate",
-    org: "College of Science, California State University, East Bay",
+    org: "California State University, East Bay",
     date: "Jul 2025 - May 2026",
     place: "Hayward, CA",
     highlights: [
