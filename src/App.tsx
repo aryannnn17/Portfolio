@@ -384,7 +384,7 @@ function App() {
             </span>
             <span>
               <strong>Aryan Bhagat</strong>
-              <small>SWE | ML Engineer</small>
+              <small>Software Engineer</small>
             </span>
           </a>
 
@@ -424,6 +424,10 @@ function App() {
         <section className="hero" id="home" aria-labelledby="hero-title">
           <NeuralCanvas theme={theme} />
           <div className="hero-inner">
+            <figure className="hero-portrait">
+              <img src={profileImage} alt="Aryan Bhagat" />
+            </figure>
+
             <div className="hero-copy">
               <p className="eyebrow">SOFTWARE ENGINEER • AI/ML ENGINEER</p>
               <h1 id="hero-title">Aryan Bhagat</h1>
@@ -457,10 +461,6 @@ function App() {
                 </div>
               </div>
             </div>
-
-            <figure className="hero-portrait">
-              <img src={profileImage} alt="Aryan Bhagat" />
-            </figure>
           </div>
         </section>
 
