@@ -54,13 +54,13 @@
   --surface-strong: #222734;
   --text: #f4f1ea;
   --muted: #c3c9d2;
-  --line: rgba(244, 241, 234, 0.12);
+  --line: rgba(244, 241, 234, 0.16);
   --line-strong: rgba(244, 241, 234, 0.22);
   --accent: #8fd6ce;
   --accent-strong: #b7e7e1;
   --accent-ink: #10211f;
   --gold: #d7b56d;
-  --shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+  --shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
   --radius: 18px;
   --radius-sm: 12px;
   --max-width: 1120px;
@@ -78,13 +78,13 @@
   --surface-strong: #ffffff;
   --text: #171b22;
   --muted: #3e4652;
-  --line: rgba(23, 27, 34, 0.12);
+  --line: rgba(23, 27, 34, 0.16);
   --line-strong: rgba(23, 27, 34, 0.2);
   --accent: #0c4f4a;
   --accent-strong: #083e3a;
   --accent-ink: #f7f4ee;
   --gold: #8a6230;
-  --shadow: 0 16px 40px rgba(40, 32, 22, 0.08);
+  --shadow: 0 8px 22px rgba(40, 32, 22, 0.06);
 }
 
 * {
@@ -295,7 +295,7 @@ svg {
   inset: 0;
   width: 100%;
   height: 100%;
-  opacity: 0.42;
+  opacity: 0.28;
   pointer-events: none;
 }
 
@@ -392,7 +392,7 @@ svg {
   border-radius: 14px;
   padding: 0.7rem 1.05rem;
   font-size: 0.96rem;
-  font-weight: 700;
+  font-weight: 600;
   transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
 }
 
@@ -645,6 +645,10 @@ svg {
   align-self: start;
 }
 
+.timeline-role {
+  text-align: right;
+}
+
 .timeline-role p {
   margin: 0 0 0.35rem;
   color: var(--gold);
@@ -875,6 +879,13 @@ svg {
   padding: 1.05rem 1.1rem 1.15rem;
 }
 
+.cert-body,
+.project-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
 .cert-card p,
 .project-card p {
   margin: 0.4rem 0 0;
@@ -882,9 +893,11 @@ svg {
 
 .cert-card a {
   display: inline-flex;
-  margin-top: 0.8rem;
+  align-self: start;
+  margin-top: auto;
+  padding-top: 0.8rem;
   color: var(--accent);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .cert-card a:hover,
@@ -919,7 +932,7 @@ svg {
   color: var(--muted);
   cursor: pointer;
   font-size: 0.9rem;
-  font-weight: 700;
+  font-weight: 600;
   padding: 0.4rem 0.75rem;
 }
 
@@ -987,7 +1000,8 @@ svg {
 }
 
 .tag-row {
-  margin-top: 0.9rem;
+  margin-top: auto;
+  padding-top: 0.9rem;
 }
 
 .tag-row span,
@@ -1035,7 +1049,7 @@ svg {
   gap: 0.65rem;
   border-radius: 16px;
   padding: 0 1rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .social-grid svg {
@@ -1083,7 +1097,12 @@ svg {
   }
 
   .hero-portrait {
+    justify-self: center;
     width: min(100%, 260px);
+  }
+
+  .neural-canvas {
+    opacity: 0.2;
   }
 }
 
@@ -1139,6 +1158,10 @@ svg {
   .timeline-role,
   .timeline-card {
     grid-column: 2;
+  }
+
+  .timeline-role {
+    text-align: left;
   }
 
   .timeline-node {

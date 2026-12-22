@@ -755,13 +755,15 @@ function NeuralCanvas({ theme }: { theme: Theme }) {
     const lineColor = theme === "light" ? "62, 74, 86" : "168, 180, 194";
 
     const createNodes = () => {
-      const count = Math.max(22, Math.floor((width * height) / 42000));
+      const count = width < 700
+        ? Math.max(12, Math.min(18, Math.floor((width * height) / 36000)))
+        : Math.max(16, Math.min(28, Math.floor((width * height) / 56000)));
       nodes = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.18,
-        vy: (Math.random() - 0.5) * 0.18,
-        radius: Math.random() > 0.82 ? 1.8 : 1.15
+        vx: (Math.random() - 0.5) * 0.12,
+        vy: (Math.random() - 0.5) * 0.12,
+        radius: Math.random() > 0.86 ? 1.5 : 1
       }));
     };
 
@@ -810,7 +812,7 @@ function NeuralCanvas({ theme }: { theme: Theme }) {
           const distance = Math.hypot(node.x - next.x, node.y - next.y);
 
           if (distance < 128) {
-            context.strokeStyle = `rgba(${lineColor}, ${(1 - distance / 128) * 0.16})`;
+            context.strokeStyle = `rgba(${lineColor}, ${(1 - distance / 128) * 0.1})`;
             context.lineWidth = 1;
             context.beginPath();
             context.moveTo(node.x, node.y);
@@ -819,7 +821,7 @@ function NeuralCanvas({ theme }: { theme: Theme }) {
           }
         }
 
-        context.fillStyle = `rgba(${nodeColor}, 0.55)`;
+        context.fillStyle = `rgba(${nodeColor}, 0.42)`;
         context.beginPath();
         context.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
         context.fill();
