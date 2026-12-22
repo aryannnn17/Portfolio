@@ -66,10 +66,19 @@ const email = "aryanbhagat2602@gmail.com";
 const githubUrl = "https://github.com/aryannnn17";
 const linkedinUrl = "https://www.linkedin.com/in/aryanbhagat/";
 
+const readTheme = (value: string | null | undefined): Theme | null => {
+  return value === "light" || value === "dark" ? value : null;
+};
+
 const getInitialTheme = (): Theme => {
+  const preset = readTheme(document.documentElement.dataset.theme);
+  if (preset) {
+    return preset;
+  }
+
   try {
-    const saved = localStorage.getItem("portfolio-theme");
-    if (saved === "light" || saved === "dark") {
+    const saved = readTheme(localStorage.getItem("portfolio-theme"));
+    if (saved) {
       return saved;
     }
   } catch {
@@ -141,12 +150,13 @@ const projects: Project[] = [
       "Browser-based compiler for Python, TypeScript, PHP, Java, and C# that compiles and runs code in real-time using WebAssembly and Docker.",
     stack: ["React", "Chakra UI", "Tailwind CSS", "JavaScript"],
     link: "https://aryannnn17.github.io/online_compiler_reactjs/"
-  },{
+  },
+  {
     title: "Smart BLE Payment Soundbox",
     category: "embedded",
     image: "/project-paymentBox.png",
     description:
-        "Embedded firmware on Nordic nRF52840 using Zephyr RTOS, implementing custom GATT services, MTU optimization, and low-latency wireless transaction communication.",
+      "Embedded firmware on Nordic nRF52840 using Zephyr RTOS, implementing custom GATT services, MTU optimization, and low-latency wireless transaction communication.",
     stack: ["Zephyr RTOS", "Quectel EVK-M8", "Nordic nRF52"],
     link: "https://github.com/aryannnn17/Internship-Indiesemic/tree/main/Payment_Soundbox_using_BLE_Quectelboard_ILI9341"
   },
@@ -155,15 +165,16 @@ const projects: Project[] = [
     category: "embedded",
     image: "/project-examDevice.png",
     description:
-        "Featuring real-time response management, secure submission workflows, EEPROM persistence, and a custom embedded UI for low-latency exam interaction.",
+      "Featuring real-time response management, secure submission workflows, EEPROM persistence, and a custom embedded UI for low-latency exam interaction.",
     stack: ["EEPROM", "LCD1602", "Keypad Interface"],
     link: "https://github.com/aryannnn17/Internship-Indiesemic/tree/main/LCD1602_ExamDevice"
-  },{
+  },
+  {
     title: "ISC SX126x LoRa Communication Framework",
     category: "embedded",
     image: "/project-LoRa.jpeg",
     description:
-        "Cross-platform LoRa communication framework for SX126x modules, supporting Linux, ESP-IDF, and Arduino environments with unified configuration and packet handling.",
+      "Cross-platform LoRa communication framework for SX126x modules, supporting Linux, ESP-IDF, and Arduino environments with unified configuration and packet handling.",
     stack: ["SX1262", "SDK DevKit", "Arduino"],
     link: "https://github.com/aryannnn17/Internship-Indiesemic/tree/main/ISC_SX126x"
   }
@@ -194,7 +205,7 @@ const experiences: Experience[] = [
   },
   {
     role: "Teaching Associate",
-    org: "College of Science, California State University, East Bay",
+    org: "California State University, East Bay",
     date: "Jul 2025 - May 2026",
     place: "Hayward, CA",
     highlights: [
@@ -297,40 +308,89 @@ const certifications: Certification[] = [
   }
 ];
 
+const filterLabels: Record<ProjectCategory, string> = {
+  all: "All",
+  ai: "AI",
+  ml: "ML",
+  swe: "SWE",
+  embedded: "Embedded"
+};
+
 function App() {
   const [theme, setTheme] = useState<Theme>(getInitialTheme);
   const [menuOpen, setMenuOpen] = useState(false);
   const [filter, setFilter] = useState<ProjectCategory>("all");
+  const menuButtonRef = useRef<HTMLButtonElement | null>(null);
+  const navRef = useRef<HTMLDivElement | null>(null);
   const currentYear = new Date().getFullYear();
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
     saveThemePreference(theme);
   }, [theme]);
 
+  useEffect(() => {
+    if (!menuOpen) {
+      return;
+    }
+
+    const firstLink = navRef.current?.querySelector("a");
+    firstLink?.focus();
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [menuOpen]);
+
   const visibleProjects = projects.filter((project) => filter === "all" || project.category === filter);
+
+  const closeMenu = () => setMenuOpen(false);
+
+  const scrollToTop = (event: { preventDefault: () => void }) => {
+    event.preventDefault();
+    closeMenu();
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+  };
 
   return (
     <div className="app-shell">
-      <a className="skip-link" href="#main">
+      <a
+        className="skip-link"
+        href="#main"
+        onClick={(event) => {
+          event.preventDefault();
+          const main = document.getElementById("main");
+          main?.focus();
+          const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          main?.scrollIntoView({ block: "start", behavior: reduceMotion ? "auto" : "smooth" });
+        }}
+      >
         Skip to content
       </a>
 
       <header className="site-header">
         <nav className="nav-shell" aria-label="Primary navigation">
-          <a className="brand" href="#home" onClick={() => setMenuOpen(false)}>
+          <a className="brand" href="#home" onClick={scrollToTop}>
             <span className="brand-mark brand-photo">
               <img src={profileNavImage} alt="" aria-hidden="true" />
             </span>
             <span>
               <strong>Aryan Bhagat</strong>
-              <small>SWE | ML Engineer</small>
+              <small>Software Engineer</small>
             </span>
           </a>
 
-          <div className={`nav-links ${menuOpen ? "is-open" : ""}`} id="primary-navigation">
+          <div className={`nav-links ${menuOpen ? "is-open" : ""}`} id="primary-navigation" ref={navRef}>
             {navItems.map((item) => (
-              <a key={item} href={`#${item.toLowerCase()}`} onClick={() => setMenuOpen(false)}>
+              <a key={item} href={`#${item.toLowerCase()}`} onClick={closeMenu}>
                 {item}
               </a>
             ))}
@@ -348,6 +408,7 @@ function App() {
             <button
               className="icon-button menu-button"
               type="button"
+              ref={menuButtonRef}
               aria-controls="primary-navigation"
               aria-expanded={menuOpen}
               aria-label={menuOpen ? "Close menu" : "Open menu"}
@@ -359,36 +420,20 @@ function App() {
         </nav>
       </header>
 
-      <main id="main">
+      <main id="main" tabIndex={-1}>
         <section className="hero" id="home" aria-labelledby="hero-title">
-          <NeuralCanvas />
-          <div className="hero-inner hero-two-card">
-            <aside className="identity-card">
-              <div className="avatar-wrap">
-                <img src={profileImage} alt="Aryan Bhagat" />
-              </div>
-              <h1 id="hero-title">Aryan Bhagat</h1>
-              <p className="identity-title">Engineer who makes things happen.</p>
-              <div className="contact-strip">
-                <span>San Francisco, CA</span>
-              </div>
-              <div className="quick-links" aria-label="Social links">
-                <a href={githubUrl} target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
-                  <Github aria-hidden="true" />
-                </a>
-                <a href={linkedinUrl} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
-                  <Linkedin aria-hidden="true" />
-                </a>
-                <a href={`mailto:${email}`} aria-label="Email" title="Email">
-                  <Mail aria-hidden="true" />
-                </a>
-              </div>
-            </aside>
+          <NeuralCanvas theme={theme} />
+          <div className="hero-inner">
+            <figure className="hero-portrait">
+              <img src={profileImage} alt="Aryan Bhagat" />
+            </figure>
 
-            <article className="intro-panel">
+            <div className="hero-copy">
               <p className="eyebrow">SOFTWARE ENGINEER • AI/ML ENGINEER</p>
+              <h1 id="hero-title">Aryan Bhagat</h1>
+              <p className="hero-kicker">Engineer who makes things happen.</p>
               <h2>Transforming complex AI workflows into fast, reliable, production-ready software.</h2>
-              <p>
+              <p className="hero-lead">
                 Computer Science graduate with experience in designing scalable backend systems, LLM-driven pipelines, and real-time robotic perception using modern AI and distributed architectures.
               </p>
               <div className="hero-actions">
@@ -401,12 +446,26 @@ function App() {
                   <ArrowUpRight aria-hidden="true" />
                 </a>
               </div>
-            </article>
+              <div className="hero-meta">
+                <span>San Francisco, CA</span>
+                <div className="quick-links" aria-label="Social links">
+                  <a href={githubUrl} target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+                    <Github aria-hidden="true" />
+                  </a>
+                  <a href={linkedinUrl} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+                    <Linkedin aria-hidden="true" />
+                  </a>
+                  <a href={`mailto:${email}`} aria-label="Email" title="Email">
+                    <Mail aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
         <section className="section summary-section" id="summary" aria-labelledby="summary-title">
-          <div className="section-heading summary-heading">
+          <div className="section-heading">
             <p className="eyebrow">Summary</p>
             <h2 id="summary-title">Engineer focused on reliable software and practical AI applications.</h2>
           </div>
@@ -464,14 +523,9 @@ function App() {
         </section>
 
         <section className="section experience-section" id="experience" aria-labelledby="experience-title">
-          <div className="timeline-heading">
-            <p className="pill-eyebrow">
-              <span />
-              Experience
-            </p>
-            <h2 id="experience-title">
-              A <span className="gradient-word">timeline</span> of work.
-            </h2>
+          <div className="section-heading">
+            <p className="eyebrow">Experience</p>
+            <h2 id="experience-title">A timeline of work.</h2>
             <p>Roles where I have taught, researched, built, and deployed scalable systems.</p>
           </div>
           <div className="work-timeline">
@@ -525,7 +579,7 @@ function App() {
               <p>
                 Coursework and fundamentals: advanced algorithms, system design, theory of computation, web systems, cloud computing, cybersecurity, computer architecture, machine learning, and software engineering principles.
               </p>
-            </div>  
+            </div>
             <section className="certification-panel" aria-label="Certifications">
               <div className="cert-heading">
                 <Award aria-hidden="true" />
@@ -537,7 +591,9 @@ function App() {
               <div className="cert-grid">
                 {certifications.map((cert) => (
                   <article className="cert-card" key={cert.title}>
-                    <img src={cert.image} alt={`${cert.title} certificate`} />
+                    <div className="cert-image">
+                      <img src={cert.image} alt={`${cert.title} certificate`} />
+                    </div>
                     <div className="cert-body">
                       <h3>{cert.title}</h3>
                       <p>{cert.issuer}</p>
@@ -559,7 +615,7 @@ function App() {
               <h2 id="projects-title">Selected engineering and ML projects.</h2>
             </div>
             <div className="project-actions">
-              <div className="filter-bar" aria-label="Project filters">
+              <div className="filter-bar" role="group" aria-label="Project filters">
                 {(["all", "ai", "ml", "swe", "embedded"] as ProjectCategory[]).map((category) => (
                   <button
                     key={category}
@@ -568,7 +624,7 @@ function App() {
                     aria-pressed={filter === category}
                     onClick={() => setFilter(category)}
                   >
-                    {category === "embedded" ? "EMBEDDED" : category === "ai" ? "AI" : category === "ml" ? "ML" : category === "swe" ? "SWE" : "ALL"}
+                    {filterLabels[category]}
                   </button>
                 ))}
               </div>
@@ -581,14 +637,21 @@ function App() {
 
           <div className="project-grid">
             {visibleProjects.map((project) => (
-              <article className="project-card" key={project.title}>
+              <a
+                className="project-card"
+                key={project.title}
+                href={project.link}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <img src={project.image} alt={`${project.title} project preview`} />
                 <div className="project-body">
                   <div className="project-topline">
-                    <span>{project.category.toUpperCase()}</span>
-                    <a href={project.link} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title}`}>
-                      <ArrowUpRight aria-hidden="true" />
-                    </a>
+                    <span>{filterLabels[project.category]}</span>
+                    <span className="project-open" aria-hidden="true">
+                      View project
+                      <ArrowUpRight />
+                    </span>
                   </div>
                   <h3>{project.title}</h3>
                   <p>{project.description}</p>
@@ -598,7 +661,7 @@ function App() {
                     ))}
                   </div>
                 </div>
-              </article>
+              </a>
             ))}
           </div>
         </section>
@@ -625,7 +688,7 @@ function App() {
 
         <section className="section contact-section" id="contact" aria-labelledby="contact-title">
           <div className="contact-grid">
-            <div>
+            <div className="contact-copy">
               <p className="eyebrow">Contact</p>
               <h2 id="contact-title">Available for new-grad SWE and ML opportunities.</h2>
               <p className="lead-text">
@@ -664,10 +727,9 @@ type NetworkNode = {
   vx: number;
   vy: number;
   radius: number;
-  color: string;
 };
 
-function NeuralCanvas() {
+function NeuralCanvas({ theme }: { theme: Theme }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
@@ -681,22 +743,27 @@ function NeuralCanvas() {
       return;
     }
 
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     const pointer = { x: 0, y: 0, active: false };
-    const colors = ["35, 199, 189", "255, 122, 89", "185, 232, 90", "143, 123, 255"];
     let width = 0;
     let height = 0;
     let nodes: NetworkNode[] = [];
     let frame = 0;
+    let running = false;
+
+    const nodeColor = theme === "light" ? "12, 79, 74" : "143, 214, 206";
+    const lineColor = theme === "light" ? "62, 74, 86" : "168, 180, 194";
 
     const createNodes = () => {
-      const count = Math.max(28, Math.floor((width * height) / 36000));
-      nodes = Array.from({ length: count }, (_, index) => ({
+      const count = width < 700
+        ? Math.max(12, Math.min(18, Math.floor((width * height) / 36000)))
+        : Math.max(16, Math.min(28, Math.floor((width * height) / 56000)));
+      nodes = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.22,
-        vy: (Math.random() - 0.5) * 0.22,
-        radius: index % 5 === 0 ? 2 : 1.25,
-        color: colors[index % colors.length]
+        vx: (Math.random() - 0.5) * 0.12,
+        vy: (Math.random() - 0.5) * 0.12,
+        radius: Math.random() > 0.86 ? 1.5 : 1
       }));
     };
 
@@ -711,30 +778,32 @@ function NeuralCanvas() {
       createNodes();
     };
 
-    const draw = () => {
+    const paint = (advance: boolean) => {
       context.clearRect(0, 0, width, height);
 
       nodes.forEach((node, index) => {
-        node.x += node.vx;
-        node.y += node.vy;
+        if (advance) {
+          node.x += node.vx;
+          node.y += node.vy;
 
-        if (node.x < 0 || node.x > width) {
-          node.vx *= -1;
-        }
+          if (node.x < 0 || node.x > width) {
+            node.vx *= -1;
+          }
 
-        if (node.y < 0 || node.y > height) {
-          node.vy *= -1;
-        }
+          if (node.y < 0 || node.y > height) {
+            node.vy *= -1;
+          }
 
-        if (pointer.active) {
-          const dx = node.x - pointer.x;
-          const dy = node.y - pointer.y;
-          const distance = Math.hypot(dx, dy);
+          if (pointer.active) {
+            const dx = node.x - pointer.x;
+            const dy = node.y - pointer.y;
+            const distance = Math.hypot(dx, dy);
 
-          if (distance < 120 && distance > 0) {
-            const force = (120 - distance) / 120;
-            node.x += (dx / distance) * force;
-            node.y += (dy / distance) * force;
+            if (distance < 120 && distance > 0) {
+              const force = (120 - distance) / 120;
+              node.x += (dx / distance) * force * 0.8;
+              node.y += (dy / distance) * force * 0.8;
+            }
           }
         }
 
@@ -742,8 +811,8 @@ function NeuralCanvas() {
           const next = nodes[nextIndex];
           const distance = Math.hypot(node.x - next.x, node.y - next.y);
 
-          if (distance < 135) {
-            context.strokeStyle = `rgba(126, 137, 156, ${(1 - distance / 135) * 0.18})`;
+          if (distance < 128) {
+            context.strokeStyle = `rgba(${lineColor}, ${(1 - distance / 128) * 0.1})`;
             context.lineWidth = 1;
             context.beginPath();
             context.moveTo(node.x, node.y);
@@ -752,16 +821,47 @@ function NeuralCanvas() {
           }
         }
 
-        context.fillStyle = `rgba(${node.color}, 0.78)`;
+        context.fillStyle = `rgba(${nodeColor}, 0.42)`;
         context.beginPath();
         context.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
         context.fill();
       });
+    };
 
+    const stop = () => {
+      running = false;
+      cancelAnimationFrame(frame);
+    };
+
+    const draw = () => {
+      if (!running) {
+        return;
+      }
+
+      paint(true);
       frame = requestAnimationFrame(draw);
     };
 
+    const start = () => {
+      if (motionQuery.matches) {
+        stop();
+        paint(false);
+        return;
+      }
+
+      if (running) {
+        return;
+      }
+
+      running = true;
+      draw();
+    };
+
     const onPointerMove = (event: PointerEvent) => {
+      if (motionQuery.matches) {
+        return;
+      }
+
       const rect = canvas.getBoundingClientRect();
       pointer.x = event.clientX - rect.left;
       pointer.y = event.clientY - rect.top;
@@ -772,19 +872,38 @@ function NeuralCanvas() {
       pointer.active = false;
     };
 
+    const onMotionChange = () => {
+      if (motionQuery.matches) {
+        stop();
+        paint(false);
+        return;
+      }
+
+      start();
+    };
+
+    const onResize = () => {
+      resizeCanvas();
+      if (motionQuery.matches) {
+        paint(false);
+      }
+    };
+
     resizeCanvas();
-    draw();
-    window.addEventListener("resize", resizeCanvas);
+    start();
+    window.addEventListener("resize", onResize);
     canvas.addEventListener("pointermove", onPointerMove);
     canvas.addEventListener("pointerleave", onPointerLeave);
+    motionQuery.addEventListener("change", onMotionChange);
 
     return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("resize", resizeCanvas);
+      stop();
+      window.removeEventListener("resize", onResize);
       canvas.removeEventListener("pointermove", onPointerMove);
       canvas.removeEventListener("pointerleave", onPointerLeave);
+      motionQuery.removeEventListener("change", onMotionChange);
     };
-  }, []);
+  }, [theme]);
 
   return <canvas className="neural-canvas" ref={canvasRef} aria-hidden="true" />;
 }
