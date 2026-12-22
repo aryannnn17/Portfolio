@@ -98,7 +98,7 @@ html {
 
 body {
   margin: 0;
-  min-width: 320px;
+  min-width: 0;
   background:
     radial-gradient(circle at top left, color-mix(in srgb, var(--accent) 10%, transparent), transparent 32%),
     linear-gradient(180deg, var(--bg), var(--bg-soft) 42%, var(--bg));
@@ -1173,7 +1173,18 @@ svg {
   }
 
   .filter-bar button {
-    flex: 1 1 auto;
+    flex: 0 0 auto;
+    min-height: 44px;
+  }
+
+  .summary-card-top {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .summary-card-top span {
+    max-width: 100%;
+    white-space: normal;
   }
 }
 
@@ -1191,23 +1202,81 @@ svg {
     width: min(100% - 1.5rem, var(--max-width));
   }
 
+  .nav-shell {
+    gap: 0.65rem;
+  }
+
+  .brand {
+    gap: 0.5rem;
+  }
+
+  .hero {
+    padding: 1.35rem 0 2rem;
+  }
+
+  .hero-inner {
+    gap: 1.1rem;
+  }
+
   .hero-copy h1 {
     font-size: clamp(1.7rem, 7.4vw, 2.05rem);
   }
 
   .hero-portrait {
-    width: min(100%, 220px);
+    width: min(100%, 168px);
+  }
+
+  .eyebrow {
+    letter-spacing: 0.08em;
   }
 
   .hero-actions,
   .hero-meta {
-    display: grid;
+    display: flex;
+    flex-wrap: wrap;
     justify-items: start;
   }
 
-  .button,
+  .hero-actions .button,
   .more-projects-link {
     width: 100%;
+  }
+
+  .section {
+    padding: 2.6rem 0;
+  }
+
+  .summary-main-card,
+  .timeline-card,
+  .education-card,
+  .coursework-card,
+  .certification-panel,
+  .skill-group {
+    padding: 1rem;
+  }
+
+  .summary-card-top {
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  .summary-card-top span {
+    justify-self: start;
+    line-height: 1.35;
+  }
+
+  .filter-bar {
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  .timeline-card li,
+  .coursework-card p,
+  .hero-lead,
+  .summary-lead,
+  .project-card p,
+  .cert-card p {
+    overflow-wrap: break-word;
   }
 
   .education-card {
@@ -1221,6 +1290,36 @@ svg {
 
   .education-logo img {
     max-height: 64px;
+  }
+
+  .cert-image {
+    min-height: 0;
+    padding: 0.55rem;
+  }
+
+  .cert-image img {
+    height: auto;
+    max-height: 210px;
+  }
+}
+
+@media (max-width: 360px) {
+  .icon-button {
+    width: 40px;
+    height: 40px;
+  }
+
+  .hero-portrait {
+    width: min(100%, 148px);
+  }
+
+  .brand strong {
+    font-size: 0.9rem;
+  }
+
+  .summary-card-top span {
+    font-size: 0.72rem;
+    padding: 0.32rem 0.55rem;
   }
 }
 
